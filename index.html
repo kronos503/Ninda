@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Amor Eterno</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuración de fuente Inter y colores de fondo suaves */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            /* NUEVO FONDO: Imagen de Snoopy */
+            background-image: url('https://cdn.fondecranvip.com/2025/05/f1PG6PXh-fond-decran-Snoopy-24.webp');
+            background-size: cover; /* Asegura que la imagen cubra todo el fondo */
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* Mantiene la imagen fija al hacer scroll */
+            background-position: center center;
+            background-color: #fce7f3; /* Color de fallback si la imagen no carga */
+        }
+        .card-shadow {
+            /* Sombra más prominente para contrastar mejor con el fondo */
+            box-shadow: 0 25px 50px -12px rgba(236, 72, 153, 0.4), 0 10px 15px -3px rgba(236, 72, 153, 0.2);
+        }
+        /* Estilo para el corazón flotante */
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        /* La animación se aplica al contenedor de la imagen */
+        .heart-icon {
+            animation: beat 1.5s infinite ease-in-out;
+        }
+        /* Para asegurar que el contenido dentro de la tarjeta blanca sea legible */
+        .bg-white {
+            /* Asegura que el contenido sea opaco para que se lea sobre el fondo */
+            opacity: 0.98; 
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- MÚSICA DE FONDO OCULTA (sin controles) -->
+    <!-- Se inicia con el primer scroll o click del usuario. -->
+    <audio id="bg-music-player" loop class="hidden">
+        <source src="https://res.cloudinary.com/dnmz88tcf/video/upload/v1765760304/Emmanuell_Cortess_-_Amor_LetraLyrics_mp3cut.net_jmd08d.mp3" type="audio/mp3">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <!-- Contenedor Principal de la Página -->
+        <!-- La tarjeta principal mantiene el fondo blanco para contrastar con la imagen de fondo -->
+        <div class="max-w-4xl w-full bg-white p-8 md:p-12 rounded-3xl card-shadow border border-pink-100/50">
+            
+            <!-- Encabezado y Título -->
+            <header class="text-center mb-10">
+                <!-- Imagen de corazón latiendo -->
+                <div class="heart-icon mb-4 inline-block">
+                    <img 
+                        src="https://res.cloudinary.com/dnmz88tcf/image/upload/v1765759010/pngwing.com_btdqug.png" 
+                        alt="Icono de corazón" 
+                        class="w-12 h-12"
+                    >
+                </div>
+                <!-- Título actualizado a "Para Mi Niña Bella" -->
+                <h1 class="text-4xl md:text-5xl font-extrabold text-pink-600 mb-3 tracking-tight">
+                    Para Mi Niña Bella
+                </h1>
+                <p class="text-xl text-gray-500 italic">
+                    Un pequeño rincón digital dedicado solo a ti, mi amor.
+                </p>
+            </header>
+
+            <!-- Sección de la Imagen -->
+            <section class="mb-10">
+                <!-- Se eliminó la altura fija del contenedor. Ahora el marco se ajusta automáticamente a la altura de la imagen. -->
+                <div class="relative w-full rounded-2xl overflow-hidden mb-4 border-4 border-pink-200 bg-pink-50">
+                    <!-- La imagen tiene w-full para adaptarse al ancho y su altura se adapta automáticamente. -->
+                    <img
+                        src="https://deeplor.s3.us-west-2.amazonaws.com/matting_original/2025/12/15/7f090f6aa48c420a8672e13982ad458d.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20251215T002515Z&X-Amz-SignedHeaders=host&X-Amz-Expires=10800&X-Amz-Credential=AKIAROYXHKZUSZONTWIG%2F20251215%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Signature=571c92e1e48a44ea1d75f3820b201791ad6bd51b39ae122cc13375b1739948f4"
+                        alt="Un momento especial de nuestra relación."
+                        class="w-full transition duration-300 hover:scale-[1.02] rounded-2xl"
+                        onerror="this.onerror=null; this.src='https://placehold.co/800x600/fecaca/9d174d?text=Error+al+cargar+imagen';"
+                    >
+                </div>
+                <!-- Se eliminó el párrafo "Recordando nuestro momento favorito juntos." -->
+            </section>
+
+            <!-- Mensaje Personalizado -->
+            <section class="mb-10 p-6 bg-pink-50 rounded-xl border border-pink-200/50">
+                <h2 class="text-3xl font-bold text-pink-700 mb-4">
+                    Mi Corazón Te Pertenece
+                </h2>
+                <div class="space-y-4 text-gray-700 leading-relaxed">
+                    <p>
+                        Desde el día que llegaste a mi vida, todo se iluminó. Eres mi ancla, mi refugio y la mayor aventura que he podido vivir. Cada risa, cada abrazo, cada pequeño momento a tu lado es un tesoro que guardo con celo.
+                    </p>
+                    <p>
+                        Gracias por ser tú, por tu paciencia, tu alegría contagiosa y el amor incondicional que me das. Te amo con todo mi ser y espero que esta pequeña página te recuerde lo importante que eres para mí, hoy y siempre.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Interacción: Botón de Revelación de Sorpresa -->
+            <section class="text-center">
+                <button
+                    id="surpriseButton"
+                    class="px-8 py-3 bg-pink-500 hover:bg-pink-600 text-white font-semibold rounded-full transition duration-300 transform hover:scale-105 active:scale-95 shadow-lg shadow-pink-300 focus:outline-none focus:ring-4 focus:ring-pink-300"
+                >
+                    Pulsa para una Sorpresa
+                </button>
+                
+                <div 
+                    id="surpriseMessage"
+                    class="mt-6 p-4 bg-red-50 text-red-700 border border-red-200 rounded-lg hidden transition duration-500 ease-in-out"
+                    role="alert"
+                >
+                    <p class="font-bold text-lg">
+                        ¡Sorpresa!
+                    </p>
+                    <!-- MENSAJE DE SORPRESA ACTUALIZADO -->
+                    <p>
+                        Eres la razon por la que cada mañana me levanto feliz. Te amo mucho mi amor, si yo fuera Maria tu serias mi sofia y no habria nada que nos separe. Te amo mas de lo que las palabras pueden expresar.
+                    </p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const button = document.getElementById('surpriseButton');
+            const message = document.getElementById('surpriseMessage');
+            const audioPlayer = document.getElementById('bg-music-player');
+            let audioStarted = false; // Flag para asegurar que solo se inicie una vez
+
+            // Función para iniciar el audio y remover los listeners
+            function startAudioOnInteraction() {
+                if (audioStarted) return; // Si ya empezó, ignorar
+
+                audioPlayer.play()
+                    .then(() => {
+                        audioStarted = true;
+                        // Si se reproduce, remueve el listener de scroll para no repetirse
+                        window.removeEventListener('scroll', startAudioOnInteraction);
+                    })
+                    .catch(error => {
+                        // Si falla (porque todavía no hay interacción suficiente), sigue escuchando
+                        console.log("Audio aún no puede iniciarse automáticamente. Esperando interacción...");
+                    });
+            }
+
+            // 1. Intentar iniciar inmediatamente (puede funcionar en algunas configuraciones)
+            startAudioOnInteraction();
+
+            // 2. Iniciar con SCROLL (Interacción principal solicitada)
+            window.addEventListener('scroll', startAudioOnInteraction);
+            
+            // 3. Iniciar con CLICK en el botón (Interacción alternativa)
+            button.addEventListener('click', () => {
+                // También intentar iniciar audio al hacer clic en el botón
+                startAudioOnInteraction();
+
+                // Alternar la visibilidad de la clase 'hidden'
+                if (message.classList.contains('hidden')) {
+                    message.classList.remove('hidden');
+                    button.textContent = "¡Te Amo Mucho!"; // Cambiar texto después de revelar
+                    
+                    button.disabled = true;
+                    button.classList.remove('hover:bg-pink-600', 'hover:scale-105');
+                    button.classList.add('bg-pink-400', 'cursor-default');
+                } else {
+                    message.classList.add('hidden');
+                    button.textContent = "Pulsa para una Sorpresa";
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
